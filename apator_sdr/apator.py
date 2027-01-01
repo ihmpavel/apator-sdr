@@ -731,6 +731,8 @@ def load_latest() -> None:
             rec = json.loads(line)
         except json.JSONDecodeError:
             continue
+        if rec.get("repaired_bits") and not crc_repair_enabled():
+            continue
         if rec.get("crc_ok") and rec.get("id") is not None:
             STATE[int(rec["id"])] = annotate(rec)
 
